@@ -1,0 +1,481 @@
+
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Crime Statistics Dashboard</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"Segoe UI",system-ui,sans-serif;background:#0d1117;color:#e2e8f0;min-height:100vh}
+header{background:linear-gradient(135deg,#0f1e3d 0%,#0a1628 100%);padding:22px 32px 18px;border-bottom:1px solid #1e3356}
+header h1{font-size:1.45rem;font-weight:700;color:#fff;letter-spacing:.4px}
+header h1 em{color:#38bdf8;font-style:normal}
+.sub{font-size:.78rem;color:#64748b;margin-top:4px}
+.kpi-row{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;padding:22px 32px 0}
+.kpi{background:#111827;border:1px solid #1e3356;border-radius:10px;padding:16px 18px;border-top:3px solid}
+.kpi:nth-child(1){border-top-color:#38bdf8}.kpi:nth-child(2){border-top-color:#22c55e}
+.kpi:nth-child(3){border-top-color:#facc15}.kpi:nth-child(4){border-top-color:#f87171}
+.kpi:nth-child(5){border-top-color:#a78bfa}
+.kl{font-size:.68rem;color:#64748b;text-transform:uppercase;letter-spacing:.6px;font-weight:600}
+.kv{font-size:2rem;font-weight:800;line-height:1.1;margin-top:3px}
+.kpi:nth-child(1) .kv{color:#38bdf8}.kpi:nth-child(2) .kv{color:#22c55e}
+.kpi:nth-child(3) .kv{color:#facc15}.kpi:nth-child(4) .kv{color:#f87171}
+.kpi:nth-child(5) .kv{color:#a78bfa}
+.ks{font-size:.7rem;color:#475569;margin-top:2px}
+.grid{display:grid;gap:18px;padding:20px 32px}
+.g2{grid-template-columns:1fr 1fr}
+.g3{grid-template-columns:2fr 1fr}
+.card{background:#111827;border:1px solid #1e3356;border-radius:10px;padding:18px 20px}
+.ct{font-size:.75rem;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:.6px;margin-bottom:14px;display:flex;align-items:center;gap:7px}
+.ct::before{content:'';width:3px;height:14px;border-radius:2px;background:#38bdf8;display:inline-block}
+svg{display:block}
+.bar-row{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+.bar-label{font-size:.78rem;color:#94a3b8;width:90px;text-align:right;flex-shrink:0}
+.bar-track{flex:1;background:#1e3356;border-radius:4px;height:22px;position:relative;overflow:hidden}
+.bar-fill{height:100%;border-radius:4px;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;font-size:.72rem;font-weight:700;color:#fff;min-width:30px;transition:width .6s ease}
+.leg{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.leg-item{display:flex;align-items:center;gap:5px;font-size:.72rem;color:#94a3b8}
+.leg-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+table{width:100%;border-collapse:collapse;font-size:.78rem}
+th{background:#0d1117;color:#64748b;font-weight:600;text-transform:uppercase;font-size:.67rem;letter-spacing:.5px;padding:8px 10px;text-align:left;border-bottom:1px solid #1e3356}
+td{padding:7px 10px;border-bottom:1px solid #1a2744;color:#cbd5e1}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#0f1e3d}
+.badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:.68rem;font-weight:700}
+.insight-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:0 32px 24px}
+.ins{background:#111827;border:1px solid #1e3356;border-radius:10px;padding:16px 18px}
+.ins h3{font-size:.72rem;color:#38bdf8;text-transform:uppercase;letter-spacing:.5px;font-weight:700;margin-bottom:10px}
+.ins-row{display:flex;gap:8px;margin-bottom:7px;font-size:.78rem;color:#94a3b8;line-height:1.5}
+.dot{width:6px;height:6px;border-radius:50%;margin-top:5px;flex-shrink:0}
+footer{text-align:center;padding:14px;font-size:.7rem;color:#374151;border-top:1px solid #1e3356}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Crime Statistics <em>Analytics Dashboard</em></h1>
+  <div class="sub">Telangana Districts  ·  Year 2025  ·  200 Incidents  ·  1,642 Total Cases  ·  Source: Simple_Crime_Statistics_Dataset_200_Rows.xlsx</div>
+</header>
+
+
+<div class="kpi-row">
+  <div class="kpi"><div class="kl">Total Cases</div><div class="kv">1,642</div><div class="ks">across all districts</div></div>
+  <div class="kpi"><div class="kl">Incidents</div><div class="kv">200</div><div class="ks">crime records</div></div>
+  <div class="kpi"><div class="kl">Districts</div><div class="kv">5</div><div class="ks">Telangana</div></div>
+  <div class="kpi"><div class="kl">Crime Types</div><div class="kv">5</div><div class="ks">categories</div></div>
+  <div class="kpi"><div class="kl">Top Crime</div><div class="kv" style="font-size:1.2rem;padding-top:3px">Theft</div><div class="ks">393 cases · 23.9%</div></div>
+</div>
+
+
+<div class="grid g2" style="margin-top:20px">
+
+  
+  <div class="card">
+    <div class="ct">District-wise Total Crime Cases</div>
+    <div class="bar-row">
+      <div class="bar-label">Nalgonda</div>
+      <div class="bar-track"><div class="bar-fill" style="width:100%;background:#38bdf8">376</div></div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">Warangal</div>
+      <div class="bar-track"><div class="bar-fill" style="width:99.2%;background:#22c55e">373</div></div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">Khammam</div>
+      <div class="bar-track"><div class="bar-fill" style="width:83.5%;background:#facc15">314</div></div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">Hyderabad</div>
+      <div class="bar-track"><div class="bar-fill" style="width:79.8%;background:#f87171">300</div></div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">Karimnagar</div>
+      <div class="bar-track"><div class="bar-fill" style="width:74.2%;background:#a78bfa">279</div></div>
+    </div>
+    
+    <svg width="100%" height="38" style="margin-top:10px">
+      <polyline points="40,30 120,31 200,18 280,22 360,34" fill="none" stroke="#38bdf8" stroke-width="1.5" opacity=".5"></polyline>
+      <circle cx="40" cy="30" r="3" fill="#38bdf8"></circle><circle cx="120" cy="31" r="3" fill="#22c55e"></circle>
+      <circle cx="200" cy="18" r="3" fill="#facc15"></circle><circle cx="280" cy="22" r="3" fill="#f87171"></circle>
+      <circle cx="360" cy="34" r="3" fill="#a78bfa"></circle>
+    </svg>
+  </div>
+
+  
+  <div class="card">
+    <div class="ct">Crime Category Distribution</div>
+    <svg width="100%" height="180">
+      
+      <path d="M110,90 L110,20 A70,70 0 0,1 174,55 Z" fill="#38bdf8"></path>
+      
+      <path d="M110,90 L174,55 A70,70 0 0,1 174,125 Z" fill="#22c55e"></path>
+      
+      <path d="M110,90 L174,125 A70,70 0 0,1 110,160 Z" fill="#facc15"></path>
+      
+      <path d="M110,90 L110,160 A70,70 0 0,1 46,125 Z" fill="#f87171"></path>
+      
+      <path d="M110,90 L46,125 A70,70 0 0,1 110,20 Z" fill="#a78bfa"></path>
+      
+      <circle cx="110" cy="90" r="35" fill="#111827"></circle>
+      <text x="110" y="86" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">1,642</text>
+      <text x="110" y="100" text-anchor="middle" fill="#64748b" font-size="9">Total Cases</text>
+    </svg>
+    <div class="leg">
+      <div class="leg-item"><div class="leg-dot" style="background:#38bdf8"></div>Theft 393 (23.9%)</div>
+      <div class="leg-item"><div class="leg-dot" style="background:#22c55e"></div>Assault 356 (21.7%)</div>
+      <div class="leg-item"><div class="leg-dot" style="background:#facc15"></div>Burglary 308 (18.8%)</div>
+      <div class="leg-item"><div class="leg-dot" style="background:#f87171"></div>Fraud 306 (18.6%)</div>
+      <div class="leg-item"><div class="leg-dot" style="background:#a78bfa"></div>Cybercrime 279 (17.0%)</div>
+    </div>
+  </div>
+</div>
+
+
+<div class="grid g2" style="padding-top:0">
+
+  
+  <div class="card">
+    <div class="ct">Monthly Crime Cases — 2025 Trend</div>
+    <svg width="100%" height="200">
+      <defs>
+        
+          <stop offset="0%"></stop>
+          <stop offset="100%"></stop>
+        
+      </defs>
+      
+      <line x1="40" y1="20" x2="40" y2="170" stroke="#1e3356" stroke-width="1"></line>
+      <line x1="40" y1="170" x2="490" y2="170" stroke="#1e3356" stroke-width="1"></line>
+      <line x1="40" y1="100" x2="490" y2="100" stroke="#1e3356" stroke-width="1" opacity=".5"></line>
+      <line x1="40" y1="60" x2="490" y2="60" stroke="#1e3356" stroke-width="1" opacity=".3"></line>
+      
+      <text x="35" y="174" fill="#475569" font-size="8" text-anchor="end">0</text>
+      <text x="35" y="104" fill="#475569" font-size="8" text-anchor="end">100</text>
+      <text x="35" y="64" fill="#475569" font-size="8" text-anchor="end">160</text>
+      <text x="35" y="24" fill="#475569" font-size="8" text-anchor="end">220</text>
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      <polygon points="55,39 92,73 130,104 167,67 205,93 242,113 280,93 317,72 355,51 392,75 430,104 467,20 467,170 55,170" fill="url(#lg)"></polygon>
+      <polyline points="55,39 92,73 130,104 167,67 205,93 242,113 280,93 317,72 355,51 392,75 430,104 467,20" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-linejoin="round"></polyline>
+      
+      <circle cx="55" cy="39" r="3.5" fill="#38bdf8"></circle><text x="55" y="33" fill="#38bdf8" font-size="8" text-anchor="middle">189</text>
+      <circle cx="92" cy="73" r="3.5" fill="#38bdf8"></circle>
+      <circle cx="130" cy="104" r="3.5" fill="#38bdf8"></circle>
+      <circle cx="167" cy="67" r="3.5" fill="#38bdf8"></circle>
+      <circle cx="205" cy="93" r="3.5" fill="#38bdf8"></circle>
+      <circle cx="242" cy="113" r="3.5" fill="#38bdf8"></circle>
+      <circle cx="280" cy="93" r="3.5" fill="#38bdf8"></circle>
+      <circle cx="317" cy="72" r="3.5" fill="#38bdf8"></circle>
+      <circle cx="355" cy="51" r="3.5" fill="#38bdf8"></circle>
+      <circle cx="392" cy="75" r="3.5" fill="#38bdf8"></circle>
+      <circle cx="430" cy="104" r="3.5" fill="#38bdf8"></circle>
+      <circle cx="467" cy="20" r="4.5" fill="#f87171"></circle><text x="467" y="14" fill="#f87171" font-size="8" text-anchor="middle" font-weight="700">217</text>
+      
+      <line x1="40" y1="75" x2="490" y2="75" stroke="#facc15" stroke-width="1" opacity=".7"></line>
+      <text x="493" y="78" fill="#facc15" font-size="8">avg</text>
+      
+      <text x="55" y="183" fill="#475569" font-size="8" text-anchor="middle">Jan</text>
+      <text x="92" y="183" fill="#475569" font-size="8" text-anchor="middle">Feb</text>
+      <text x="130" y="183" fill="#475569" font-size="8" text-anchor="middle">Mar</text>
+      <text x="167" y="183" fill="#475569" font-size="8" text-anchor="middle">Apr</text>
+      <text x="205" y="183" fill="#475569" font-size="8" text-anchor="middle">May</text>
+      <text x="242" y="183" fill="#475569" font-size="8" text-anchor="middle">Jun</text>
+      <text x="280" y="183" fill="#475569" font-size="8" text-anchor="middle">Jul</text>
+      <text x="317" y="183" fill="#475569" font-size="8" text-anchor="middle">Aug</text>
+      <text x="355" y="183" fill="#475569" font-size="8" text-anchor="middle">Sep</text>
+      <text x="392" y="183" fill="#475569" font-size="8" text-anchor="middle">Oct</text>
+      <text x="430" y="183" fill="#475569" font-size="8" text-anchor="middle">Nov</text>
+      <text x="467" y="183" fill="#475569" font-size="8" text-anchor="middle">Dec</text>
+    </svg>
+  </div>
+
+  
+  <div class="card">
+    <div class="ct">Total Cases by Crime Type</div>
+    <div class="bar-row">
+      <div class="bar-label">Theft</div>
+      <div class="bar-track"><div class="bar-fill" style="width:100%;background:#38bdf8">393</div></div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">Assault</div>
+      <div class="bar-track"><div class="bar-fill" style="width:90.6%;background:#22c55e">356</div></div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">Burglary</div>
+      <div class="bar-track"><div class="bar-fill" style="width:78.4%;background:#facc15">308</div></div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">Fraud</div>
+      <div class="bar-track"><div class="bar-fill" style="width:77.9%;background:#f87171">306</div></div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">Cybercrime</div>
+      <div class="bar-track"><div class="bar-fill" style="width:71%;background:#a78bfa">279</div></div>
+    </div>
+    <div style="margin-top:16px;padding-top:14px;border-top:1px solid #1e3356">
+      <div style="font-size:.7rem;color:#64748b;text-transform:uppercase;letter-spacing:.5px;font-weight:600;margin-bottom:8px">NumPy Statistics (Cases/Incident)</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;font-size:.75rem;color:#94a3b8">
+        <span>Mean: <strong style="color:#e2e8f0">8.21</strong></span>
+        <span>Median: <strong style="color:#e2e8f0">8.00</strong></span>
+        <span>Std Dev: <strong style="color:#e2e8f0">4.42</strong></span>
+        <span>IQR: <strong style="color:#e2e8f0">8.00</strong></span>
+        <span>Min: <strong style="color:#e2e8f0">1</strong></span>
+        <span>Max: <strong style="color:#e2e8f0">15</strong></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="grid" style="grid-template-columns:1fr;padding-top:0">
+  <div class="card">
+    <div class="ct">Heatmap — District × Crime Type (Total Cases)</div>
+    <svg width="100%" height="200">
+      
+      <text x="130" y="18" fill="#64748b" font-size="10" text-anchor="middle" font-weight="600">Assault</text>
+      <text x="230" y="18" fill="#64748b" font-size="10" text-anchor="middle" font-weight="600">Burglary</text>
+      <text x="330" y="18" fill="#64748b" font-size="10" text-anchor="middle" font-weight="600">Cybercrime</text>
+      <text x="430" y="18" fill="#64748b" font-size="10" text-anchor="middle" font-weight="600">Fraud</text>
+      <text x="530" y="18" fill="#64748b" font-size="10" text-anchor="middle" font-weight="600">Theft</text>
+
+      
+      <text x="58" y="48" fill="#94a3b8" font-size="10" text-anchor="end">Hyderabad</text>
+      <text x="58" y="82" fill="#94a3b8" font-size="10" text-anchor="end">Karimnagar</text>
+      <text x="58" y="116" fill="#94a3b8" font-size="10" text-anchor="end">Khammam</text>
+      <text x="58" y="150" fill="#94a3b8" font-size="10" text-anchor="end">Nalgonda</text>
+      <text x="58" y="184" fill="#94a3b8" font-size="10" text-anchor="end">Warangal</text>
+
+      
+      
+      
+      
+      
+      
+      
+      
+
+      
+      
+      <rect x="80" y="25" width="100" height="30" rx="3" fill="#b91c1c" opacity=".85"></rect>
+      <text x="130" y="45" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">119</text>
+      <rect x="180" y="25" width="100" height="30" rx="3" fill="#2563eb" opacity=".45"></rect>
+      <text x="230" y="45" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">41</text>
+      <rect x="280" y="25" width="100" height="30" rx="3" fill="#2563eb" opacity=".65"></rect>
+      <text x="330" y="45" fill="#e2e8f0" font-size="11" font-weight="700" text-anchor="middle">69</text>
+      <rect x="380" y="25" width="100" height="30" rx="3" fill="#2563eb" opacity=".5"></rect>
+      <text x="430" y="45" fill="#e2e8f0" font-size="11" font-weight="700" text-anchor="middle">50</text>
+      <rect x="480" y="25" width="100" height="30" rx="3" fill="#1e3356" opacity=".9"></rect>
+      <text x="530" y="45" fill="#64748b" font-size="11" font-weight="700" text-anchor="middle">21</text>
+
+      
+      <rect x="80" y="59" width="100" height="30" rx="3" fill="#1e3356" opacity=".9"></rect>
+      <text x="130" y="79" fill="#64748b" font-size="11" font-weight="700" text-anchor="middle">25</text>
+      <rect x="180" y="59" width="100" height="30" rx="3" fill="#2563eb" opacity=".58"></rect>
+      <text x="230" y="79" fill="#e2e8f0" font-size="11" font-weight="700" text-anchor="middle">62</text>
+      <rect x="280" y="59" width="100" height="30" rx="3" fill="#2563eb" opacity=".44"></rect>
+      <text x="330" y="79" fill="#94a3b8" font-size="11" font-weight="700" text-anchor="middle">42</text>
+      <rect x="380" y="59" width="100" height="30" rx="3" fill="#2563eb" opacity=".56"></rect>
+      <text x="430" y="79" fill="#e2e8f0" font-size="11" font-weight="700" text-anchor="middle">59</text>
+      <rect x="480" y="59" width="100" height="30" rx="3" fill="#1e88e5" opacity=".75"></rect>
+      <text x="530" y="79" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">91</text>
+
+      
+      <rect x="80" y="93" width="100" height="30" rx="3" fill="#2563eb" opacity=".53"></rect>
+      <text x="130" y="113" fill="#e2e8f0" font-size="11" font-weight="700" text-anchor="middle">56</text>
+      <rect x="180" y="93" width="100" height="30" rx="3" fill="#1e3356" opacity=".9"></rect>
+      <text x="230" y="113" fill="#64748b" font-size="11" font-weight="700" text-anchor="middle">34</text>
+      <rect x="280" y="93" width="100" height="30" rx="3" fill="#2563eb" opacity=".48"></rect>
+      <text x="330" y="113" fill="#94a3b8" font-size="11" font-weight="700" text-anchor="middle">48</text>
+      <rect x="380" y="93" width="100" height="30" rx="3" fill="#dc2626" opacity=".8"></rect>
+      <text x="430" y="113" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">99</text>
+      <rect x="480" y="93" width="100" height="30" rx="3" fill="#1e88e5" opacity=".7"></rect>
+      <text x="530" y="113" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">77</text>
+
+      
+      <rect x="80" y="127" width="100" height="30" rx="3" fill="#2563eb" opacity=".6"></rect>
+      <text x="130" y="147" fill="#e2e8f0" font-size="11" font-weight="700" text-anchor="middle">63</text>
+      <rect x="180" y="127" width="100" height="30" rx="3" fill="#1e88e5" opacity=".75"></rect>
+      <text x="230" y="147" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">83</text>
+      <rect x="280" y="127" width="100" height="30" rx="3" fill="#2563eb" opacity=".53"></rect>
+      <text x="330" y="147" fill="#e2e8f0" font-size="11" font-weight="700" text-anchor="middle">55</text>
+      <rect x="380" y="127" width="100" height="30" rx="3" fill="#2563eb" opacity=".46"></rect>
+      <text x="430" y="147" fill="#94a3b8" font-size="11" font-weight="700" text-anchor="middle">46</text>
+      <rect x="480" y="127" width="100" height="30" rx="3" fill="#b91c1c" opacity=".9"></rect>
+      <text x="530" y="147" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">129</text>
+
+      
+      <rect x="80" y="161" width="100" height="30" rx="3" fill="#1e88e5" opacity=".8"></rect>
+      <text x="130" y="181" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">93</text>
+      <rect x="180" y="161" width="100" height="30" rx="3" fill="#1e88e5" opacity=".78"></rect>
+      <text x="230" y="181" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">88</text>
+      <rect x="280" y="161" width="100" height="30" rx="3" fill="#2563eb" opacity=".62"></rect>
+      <text x="330" y="181" fill="#e2e8f0" font-size="11" font-weight="700" text-anchor="middle">65</text>
+      <rect x="380" y="161" width="100" height="30" rx="3" fill="#2563eb" opacity=".5"></rect>
+      <text x="430" y="181" fill="#e2e8f0" font-size="11" font-weight="700" text-anchor="middle">52</text>
+      <rect x="480" y="161" width="100" height="30" rx="3" fill="#1e88e5" opacity=".7"></rect>
+      <text x="530" y="181" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">75</text>
+    </svg>
+    <div class="leg" style="margin-top:8px">
+      <div class="leg-item"><div class="leg-dot" style="background:#1e3356;border:1px solid #374151"></div>Low (0–40)</div>
+      <div class="leg-item"><div class="leg-dot" style="background:#2563eb"></div>Medium (41–80)</div>
+      <div class="leg-item"><div class="leg-dot" style="background:#1e88e5"></div>High (81–110)</div>
+      <div class="leg-item"><div class="leg-dot" style="background:#b91c1c"></div>Very High (111+)</div>
+    </div>
+  </div>
+</div>
+
+
+<div class="grid g3" style="padding-top:0">
+
+  
+  <div class="card">
+    <div class="ct">Crime Category Comparison Across Districts</div>
+    <svg width="100%" height="230">
+      
+      <line x1="50" y1="10" x2="50" y2="190" stroke="#1e3356" stroke-width="1"></line>
+      <line x1="50" y1="190" x2="490" y2="190" stroke="#1e3356" stroke-width="1"></line>
+      
+      <line x1="50" y1="130" x2="490" y2="130" stroke="#1e3356" stroke-width="1" opacity=".5"></line>
+      <line x1="50" y1="70" x2="490" y2="70" stroke="#1e3356" stroke-width="1" opacity=".3"></line>
+      <text x="45" y="193" fill="#475569" font-size="8" text-anchor="end">0</text>
+      <text x="45" y="133" fill="#475569" font-size="8" text-anchor="end">60</text>
+      <text x="45" y="73" fill="#475569" font-size="8" text-anchor="end">120</text>
+      <text x="45" y="23" fill="#475569" font-size="8" text-anchor="end">180</text>
+
+      
+      
+
+      
+      <rect x="62" y="123" width="13" height="67" fill="#38bdf8" rx="1"></rect><text x="68" y="120" fill="#38bdf8" font-size="7" text-anchor="middle">119</text>
+      <rect x="76" y="167" width="13" height="23" fill="#22c55e" rx="1"></rect>
+      <rect x="90" y="151" width="13" height="39" fill="#facc15" rx="1"></rect>
+      <rect x="104" y="162" width="13" height="28" fill="#f87171" rx="1"></rect>
+      <rect x="118" y="178" width="13" height="12" fill="#a78bfa" rx="1"></rect>
+      <text x="100" y="205" fill="#94a3b8" font-size="8" text-anchor="middle">Hyderabad</text>
+
+      
+      <rect x="142" y="176" width="13" height="14" fill="#38bdf8" rx="1"></rect>
+      <rect x="156" y="155" width="13" height="35" fill="#22c55e" rx="1"></rect>
+      <rect x="170" y="166" width="13" height="24" fill="#facc15" rx="1"></rect>
+      <rect x="184" y="156" width="13" height="34" fill="#f87171" rx="1"></rect>
+      <rect x="198" y="138" width="13" height="52" fill="#a78bfa" rx="1"></rect><text x="204" y="135" fill="#a78bfa" font-size="7" text-anchor="middle">91</text>
+      <text x="180" y="205" fill="#94a3b8" font-size="8" text-anchor="middle">Karimnagar</text>
+
+      
+      <rect x="222" y="158" width="13" height="32" fill="#38bdf8" rx="1"></rect>
+      <rect x="236" y="171" width="13" height="19" fill="#22c55e" rx="1"></rect>
+      <rect x="250" y="163" width="13" height="27" fill="#facc15" rx="1"></rect>
+      <rect x="264" y="134" width="13" height="56" fill="#f87171" rx="1"></rect><text x="270" y="131" fill="#f87171" font-size="7" text-anchor="middle">99</text>
+      <rect x="278" y="146" width="13" height="44" fill="#a78bfa" rx="1"></rect>
+      <text x="260" y="205" fill="#94a3b8" font-size="8" text-anchor="middle">Khammam</text>
+
+      
+      <rect x="302" y="154" width="13" height="36" fill="#38bdf8" rx="1"></rect>
+      <rect x="316" y="143" width="13" height="47" fill="#22c55e" rx="1"></rect>
+      <rect x="330" y="159" width="13" height="31" fill="#facc15" rx="1"></rect>
+      <rect x="344" y="164" width="13" height="26" fill="#f87171" rx="1"></rect>
+      <rect x="358" y="117" width="13" height="73" fill="#a78bfa" rx="1"></rect><text x="364" y="114" fill="#a78bfa" font-size="7" text-anchor="middle">129</text>
+      <text x="340" y="205" fill="#94a3b8" font-size="8" text-anchor="middle">Nalgonda</text>
+
+      
+      <rect x="382" y="137" width="13" height="53" fill="#38bdf8" rx="1"></rect>
+      <rect x="396" y="140" width="13" height="50" fill="#22c55e" rx="1"></rect>
+      <rect x="410" y="153" width="13" height="37" fill="#facc15" rx="1"></rect>
+      <rect x="424" y="160" width="13" height="30" fill="#f87171" rx="1"></rect>
+      <rect x="438" y="147" width="13" height="43" fill="#a78bfa" rx="1"></rect>
+      <text x="420" y="205" fill="#94a3b8" font-size="8" text-anchor="middle">Warangal</text>
+    </svg>
+    <div class="leg">
+      <div class="leg-item"><div class="leg-dot" style="background:#38bdf8"></div>Assault</div>
+      <div class="leg-item"><div class="leg-dot" style="background:#22c55e"></div>Burglary</div>
+      <div class="leg-item"><div class="leg-dot" style="background:#facc15"></div>Cybercrime</div>
+      <div class="leg-item"><div class="leg-dot" style="background:#f87171"></div>Fraud</div>
+      <div class="leg-item"><div class="leg-dot" style="background:#a78bfa"></div>Theft</div>
+    </div>
+  </div>
+
+  
+  <div class="card">
+    <div class="ct">SQL Query Results Summary</div>
+    <table>
+      <thead>
+        <tr><th>District</th><th>Cases</th><th>Avg</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Nalgonda</td><td><span class="badge" style="background:#0f2d4a;color:#38bdf8">376</span></td><td>8.36</td></tr>
+        <tr><td>Warangal</td><td><span class="badge" style="background:#0f2d4a;color:#22c55e">373</span></td><td>7.46</td></tr>
+        <tr><td>Khammam</td><td><span class="badge" style="background:#2a2000;color:#facc15">314</span></td><td>7.85</td></tr>
+        <tr><td>Hyderabad</td><td><span class="badge" style="background:#2a0a0a;color:#f87171">300</span></td><td>9.09</td></tr>
+        <tr><td>Karimnagar</td><td><span class="badge" style="background:#1e1030;color:#a78bfa">279</span></td><td>8.72</td></tr>
+      </tbody>
+    </table>
+    <div style="height:12px"></div>
+    <table>
+      <thead>
+        <tr><th>Crime Type</th><th>Cases</th><th>%</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Theft</td><td>393</td><td>23.9%</td></tr>
+        <tr><td>Assault</td><td>356</td><td>21.7%</td></tr>
+        <tr><td>Burglary</td><td>308</td><td>18.8%</td></tr>
+        <tr><td>Fraud</td><td>306</td><td>18.6%</td></tr>
+        <tr><td>Cybercrime</td><td>279</td><td>17.0%</td></tr>
+      </tbody>
+    </table>
+    <div style="height:12px"></div>
+    <table>
+      <thead><tr><th>Month</th><th>Cases</th><th>vs Avg</th></tr></thead>
+      <tbody>
+        <tr><td>December</td><td><strong style="color:#f87171">217</strong></td><td style="color:#f87171">+59%</td></tr>
+        <tr><td>January</td><td>189</td><td style="color:#22c55e">+38%</td></tr>
+        <tr><td>September</td><td>172</td><td style="color:#22c55e">+26%</td></tr>
+        <tr><td>June</td><td style="color:#64748b">82</td><td style="color:#64748b">-40%</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+
+
+<div class="insight-grid">
+  <div class="ins">
+    <h3>Key Findings</h3>
+    <div class="ins-row"><div class="dot" style="background:#f87171"></div><span><strong style="color:#e2e8f0">Nalgonda</strong> leads all districts with 376 total cases (22.9%), closely followed by Warangal at 373 cases.</span></div>
+    <div class="ins-row"><div class="dot" style="background:#38bdf8"></div><span><strong style="color:#e2e8f0">Theft</strong> is the most reported crime — 393 cases (23.9%). Assault is second at 356 cases (21.7%).</span></div>
+    <div class="ins-row"><div class="dot" style="background:#facc15"></div><span><strong style="color:#e2e8f0">Hyderabad</strong> has the highest assault rate — 39.7% of its 300 total cases are assaults (119 cases).</span></div>
+    <div class="ins-row"><div class="dot" style="background:#a78bfa"></div><span><strong style="color:#e2e8f0">Khammam's</strong> top crime is Fraud (99 cases), unlike all other districts where Theft or Assault dominates.</span></div>
+  </div>
+  <div class="ins">
+    <h3>Trend Analysis</h3>
+    <div class="ins-row"><div class="dot" style="background:#f87171"></div><span><strong style="color:#e2e8f0">December</strong> peaks at 217 cases — the highest single month, 59% above the annual monthly average of 136.8.</span></div>
+    <div class="ins-row"><div class="dot" style="background:#38bdf8"></div><span><strong style="color:#e2e8f0">June</strong> is the calmest month with only 82 cases — a 40% dip below average, suggesting seasonal variation.</span></div>
+    <div class="ins-row"><div class="dot" style="background:#22c55e"></div><span>7 of 12 months exceed the monthly average, led by Dec, Jan, Sep, Apr.</span></div>
+    <div class="ins-row"><div class="dot" style="background:#facc15"></div><span>Month–cases correlation = <strong style="color:#e2e8f0">0.08</strong> (weak) — crime occurs relatively uniformly year-round.</span></div>
+  </div>
+  <div class="ins">
+    <h3>Recommendations</h3>
+    <div class="ins-row"><div class="dot" style="background:#22c55e"></div><span>Deploy extra patrol in <strong style="color:#e2e8f0">Nalgonda &amp; Warangal</strong> which consistently record the highest total cases.</span></div>
+    <div class="ins-row"><div class="dot" style="background:#22c55e"></div><span>Run anti-theft drives in <strong style="color:#e2e8f0">Nalgonda</strong> (129 theft) and <strong style="color:#e2e8f0">Karimnagar</strong> (91 theft).</span></div>
+    <div class="ins-row"><div class="dot" style="background:#22c55e"></div><span>Strengthen cybercrime units in <strong style="color:#e2e8f0">Karimnagar &amp; Nalgonda</strong> — top two for cybercrime (42 + 55 cases).</span></div>
+    <div class="ins-row"><div class="dot" style="background:#22c55e"></div><span>Boost monitoring in <strong style="color:#e2e8f0">December &amp; January</strong> when incidents spike significantly above average.</span></div>
+  </div>
+</div>
+
+<footer>Crime Statistics Analytics Dashboard  ·  Telangana 2025  ·  200 Incidents  ·  1,642 Cases  ·  Built with SQL &amp; Python (Pandas · NumPy · Matplotlib · Seaborn · SQLite)  |  Made with IBM Bob</footer>
+
+</body>
+</html>
